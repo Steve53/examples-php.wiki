@@ -1,7 +1,16 @@
-## Before you install PHP
+## Before you install PHP and Composer
 
     sudo apt-get install build-essential
     sudo apt-get install libsml2-dev
+    sudo apt-get install libcurl4-openssl-dev pkg-config (Composer needs Open SSL.
+
+[Open SSL issue](https://github.com/kasparsd/php-7-debian/issues/1)
+
+## Install Composer
+
+    curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
+    ...
+    Composer successfully installed to: /usr/local/bin/composer
 
 ## Download PHP 5 source code.
 
@@ -18,7 +27,9 @@
 
 Create Makefile:
 
-    ./configure --enable-phpdbg
+    ./configure --enable-phpdbg --with-openssl
+
+https://github.com/kasparsd/php-7-debian/issues/1
 
 Run Makefile from the beginning. This builds binary files:
 
@@ -39,6 +50,11 @@ Run Makefile, starting at the install section. This copies binary files to their
     ...
     Installing PHP CGI binary: /usr/local/bin/
     ...
+
+    You may want to add: /usr/local/lib/php to your php.ini include_path
+    /home/stevepe/php-7.0.2/build/shtool install -c ext/phar/phar.phar /usr/local/bin
+    ln -s -f phar.phar /usr/local/bin/phar
+    Installing PDO headers:          /usr/local/include/php/ext/pdo/
 
 
 
