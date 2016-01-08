@@ -1,4 +1,4 @@
-View the [source code](/Steve53/examples-php/blob/master/07-requirements/requirements.php).
+View the [source code](/Steve53/examples-php/blob/master/07-requirements/main.php).
 
 Install dependencies:
 
